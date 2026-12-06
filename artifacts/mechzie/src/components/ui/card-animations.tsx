@@ -1,13 +1,40 @@
 /**
- * ReactBits-style animation primitives for MechZie cards.
- * SpotlightCard — radial glow that follows the cursor
- * TiltCard — 3D perspective tilt on hover
- * FadeSlideIn — staggered entrance animation wrapper
+ * ReactBits-style animation primitives for MechZie.
+ * SpotlightCard — radial glow that follows a fine-pointer cursor
+ * TiltCard — subtle 3D perspective tilt on hover
+ * FadeSlideIn — one-time viewport entrance
+ * StaggeredGrid — coordinated child entrances
+ * PageReveal — restrained route entrance for content-focused pages
  */
 
-import { useRef, useCallback, ReactNode } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotionConfig,
+  useSpring,
+  useTransform,
+  type Variants,
+} from "framer-motion";
 import { cn } from "@/lib/utils";
+
+const MOTION_EASE: [number, number, number, number] = [0.23, 1, 0.32, 1];
+
+function useFinePointer() {
+  const [finePointer, setFinePointer] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches,
+  );
+
+  useEffect(() => {
+    const query = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const update = (event: MediaQueryListEvent) => setFinePointer(event.matches);
+    setFinePointer(query.matches);
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  return finePointer;
+}
 
 /* ── SpotlightCard ──────────────────────────────────────────── */
 interface SpotlightCardProps {
@@ -22,20 +49,24 @@ export function SpotlightCard({
   spotlightColor = "hsl(26 88% 52% / 0.12)",
 }: SpotlightCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotionConfig();
+  const finePointer = useFinePointer();
+  const interactive = !reduceMotion && finePointer;
 
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+  const handleMouseMove = useCallback((event: React.MouseEvent<HTMLDivElement>) => {
     const card = cardRef.current;
-    if (!card) return;
+    if (!card || !interactive) return;
+
     const rect = card.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    const x = ((event.clientX - rect.left) / rect.width) * 100;
+    const y = ((event.clientY - rect.top) / rect.height) * 100;
     card.style.setProperty("--mouse-x", `${x}%`);
     card.style.setProperty("--mouse-y", `${y}%`);
     card.style.setProperty(
       "--spotlight-gradient",
-      `radial-gradient(280px circle at ${x}% ${y}%, ${spotlightColor}, transparent 65%)`
+      `radial-gradient(280px circle at ${x}% ${y}%, ${spotlightColor}, transparent 65%)`,
     );
-  }, [spotlightColor]);
+  }, [interactive, spotlightColor]);
 
   const handleMouseLeave = useCallback(() => {
     const card = cardRef.current;
@@ -46,14 +77,13 @@ export function SpotlightCard({
   return (
     <div
       ref={cardRef}
-      onMouseMove={handleMouseMove}
+      onMouseMove={interactive ? handleMouseMove : undefined}
       onMouseLeave={handleMouseLeave}
       className={cn("spotlight-card", className)}
       style={{ "--spotlight-gradient": "none" } as React.CSSProperties}
     >
-      {/* Spotlight overlay */}
       <div
-        className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
         style={{
           background: "var(--spotlight-gradient, none)",
           zIndex: 0,
@@ -74,49 +104,58 @@ interface TiltCardProps {
 
 export function TiltCard({ children, className, maxTilt = 8 }: TiltCardProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotionConfig();
+  const finePointer = useFinePointer();
+  const [hovered, setHovered] = useState(false);
+  const interactive = !reduceMotion && finePointer;
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  const springConfig = { damping: 30, stiffness: 200 };
+  const springConfig = { type: "spring" as const, duration: 0.5, bounce: 0.2 };
   const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [maxTilt, -maxTilt]), springConfig);
   const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-maxTilt, maxTilt]), springConfig);
-  const scale = useSpring(1, { damping: 20, stiffness: 200 });
+  const scale = useSpring(1, springConfig);
+  const transform = useTransform(
+    [rotateX, rotateY, scale],
+    ([rx, ry, currentScale]: number[]) =>
+      `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${currentScale})`,
+  );
 
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    x.set(nx);
-    y.set(ny);
-  }, [x, y]);
+  const handleMouseMove = useCallback((event: React.MouseEvent<HTMLDivElement>) => {
+    const element = ref.current;
+    if (!element || !interactive) return;
+
+    const rect = element.getBoundingClientRect();
+    x.set((event.clientX - rect.left) / rect.width - 0.5);
+    y.set((event.clientY - rect.top) / rect.height - 0.5);
+  }, [interactive, x, y]);
 
   const handleMouseLeave = useCallback(() => {
+    setHovered(false);
     x.set(0);
     y.set(0);
     scale.set(1);
   }, [x, y, scale]);
 
   const handleMouseEnter = useCallback(() => {
-    scale.set(1.02);
-  }, [scale]);
+    if (!interactive) return;
+    setHovered(true);
+    scale.set(1.015);
+  }, [interactive, scale]);
 
   return (
     <motion.div
       ref={ref}
-      style={{
-        rotateX,
-        rotateY,
-        scale,
+      style={!interactive ? { transform: "none" } : {
+        transform,
         transformStyle: "preserve-3d",
         transformOrigin: "center",
       }}
-      onMouseMove={handleMouseMove}
+      onMouseMove={interactive ? handleMouseMove : undefined}
       onMouseLeave={handleMouseLeave}
-      onMouseEnter={handleMouseEnter}
-      className={cn("cursor-default will-change-transform", className)}
+      onMouseEnter={interactive ? handleMouseEnter : undefined}
+      className={cn("cursor-default", interactive && hovered && "will-change-transform", className)}
     >
       {children}
     </motion.div>
@@ -139,29 +178,24 @@ export function FadeSlideIn({
   direction = "up",
   once = true,
 }: FadeSlideInProps) {
-  const initial =
-    direction === "up"
-      ? { opacity: 0, y: 28 }
-      : direction === "left"
-      ? { opacity: 0, x: -28 }
-      : { opacity: 0, x: 28 };
-
-  const animate =
-    direction === "up"
-      ? { opacity: 1, y: 0 }
-      : direction === "left"
-      ? { opacity: 1, x: 0 }
-      : { opacity: 1, x: 0 };
+  const reduceMotion = useReducedMotionConfig();
+  const initialTransform = direction === "up"
+    ? "translateY(28px)"
+    : direction === "left"
+      ? "translateX(-28px)"
+      : "translateX(28px)";
 
   return (
     <motion.div
-      initial={initial}
-      whileInView={animate}
+      initial={reduceMotion ? false : { opacity: 0, transform: initialTransform }}
+      whileInView={reduceMotion
+        ? { opacity: 1 }
+        : { opacity: 1, transform: "translateX(0px) translateY(0px)" }}
       viewport={{ once, margin: "-60px" }}
       transition={{
-        duration: 0.55,
-        ease: [0.22, 1, 0.36, 1],
-        delay,
+        duration: reduceMotion ? 0.2 : 0.55,
+        ease: MOTION_EASE,
+        delay: reduceMotion ? 0 : delay,
       }}
       className={className}
     >
@@ -178,16 +212,18 @@ interface StaggeredGridProps {
 }
 
 export function StaggeredGrid({ children, className, stagger = 0.07 }: StaggeredGridProps) {
+  const reduceMotion = useReducedMotionConfig();
+
   return (
     <motion.div
-      initial="hidden"
+      initial={reduceMotion ? false : "hidden"}
       whileInView="visible"
       viewport={{ once: true, margin: "-80px" }}
       variants={{
         hidden: { opacity: 0 },
         visible: {
           opacity: 1,
-          transition: { staggerChildren: stagger },
+          transition: reduceMotion ? { duration: 0.2 } : { staggerChildren: stagger },
         },
       }}
       className={className}
@@ -197,11 +233,35 @@ export function StaggeredGrid({ children, className, stagger = 0.07 }: Staggered
   );
 }
 
-export const staggerItem: any = {
-  hidden: { y: 22, opacity: 0 },
+export const staggerItem: Variants = {
+  hidden: { transform: "translateY(22px)", opacity: 0 },
   visible: {
-    y: 0,
+    transform: "translateY(0px)",
     opacity: 1,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.5, ease: MOTION_EASE },
   },
 };
+
+/* ── PageReveal ─────────────────────────────────────────────── */
+interface PageRevealProps {
+  children: ReactNode;
+  className?: string;
+}
+
+export function PageReveal({ children, className }: PageRevealProps) {
+  const reduceMotion = useReducedMotionConfig();
+
+  return (
+    <motion.div
+      data-testid="page-reveal"
+      initial={reduceMotion ? false : { opacity: 0, transform: "translateY(16px)" }}
+      animate={reduceMotion
+        ? { opacity: 1 }
+        : { opacity: 1, transform: "translateY(0px)" }}
+      transition={{ duration: reduceMotion ? 0.2 : 0.25, ease: MOTION_EASE }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}

@@ -10,27 +10,27 @@ import { motion } from "framer-motion";
 const pillars = [
   {
     Icon: PiShieldCheck,
-    title: "Verified Mechanics",
-    desc: "Every mechanic's documents are reviewed by our team before they can go online and take a single job.",
-    emphasis: "Admin review before first job",
+    title: "Mechanics We've Checked",
+    desc: "Our team reviews every mechanic's documents before they can go online and take a single job.",
+    emphasis: "Our team checks them first",
   },
   {
     Icon: PiNavigationArrow,
     title: "Live Tracking",
-    desc: "Watch your mechanic move toward you in real time, from accept to arrival. ETA from the moment they're assigned.",
-    emphasis: "Real-time location · polling fallback",
+    desc: "Watch your mechanic come to you on the map. You see the arrival time as soon as they accept.",
+    emphasis: "See them coming · works on weak signal too",
   },
   {
     Icon: PiPhoneCall,
-    title: "In-App Call & Chat",
-    desc: "Audio call and chat are built into every job — talk to your mechanic without sharing your number.",
-    emphasis: "No number exchange required",
+    title: "Call & Chat in the App",
+    desc: "Call or message your mechanic inside the app — you never have to share your phone number.",
+    emphasis: "You never share your number",
   },
   {
     Icon: PiLifebuoy,
     title: "Book for Someone Else",
-    desc: "Send help to a family member — choose whether the mechanic contacts you or them directly.",
-    emphasis: "Beneficiary + contact preference",
+    desc: "Send help to a family member or friend — choose whether the mechanic contacts you or them.",
+    emphasis: "You choose who they call",
   },
 ];
 
@@ -63,12 +63,12 @@ export function WhyMechZie() {
               className="text-[clamp(2.6rem,6vw,4.2rem)] leading-none text-foreground mb-5"
               style={{ fontFamily: "var(--app-font-display)", letterSpacing: "0.06em" }}
             >
-              Not a Directory. A Dispatch.
+              We Don't Just List Mechanics. We Send One.
             </h2>
           </FadeSlideIn>
           <FadeSlideIn delay={0.12}>
             <p className="text-muted-foreground text-base leading-relaxed max-w-md">
-              Every capability below is live in the app — not a promise, a mechanism.
+              Everything below is already working in the app — not a promise.
             </p>
           </FadeSlideIn>
         </div>

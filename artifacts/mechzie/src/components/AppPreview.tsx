@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import {
   PiDeviceMobile,
   PiCheckCircle,
@@ -33,7 +32,7 @@ function PhoneMockup() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-[10px] text-muted-foreground">Job #MZ-2847</p>
-              <p className="text-sm font-semibold text-foreground">Mechanic En Route</p>
+              <p className="text-sm font-semibold text-foreground">Mechanic on the Way</p>
             </div>
             <span className="pill-tag text-[9px] px-2 py-1">
               <span className="live-dot w-1.5 h-1.5 shrink-0" />
@@ -116,17 +115,11 @@ export function AppPreview() {
       <div className="container mx-auto px-6 relative z-10">
         <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
           {/* Phone mockup */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="flex-1 flex justify-center"
-          >
+          <FadeSlideIn className="flex-1 flex justify-center">
             <div className="float">
               <PhoneMockup />
             </div>
-          </motion.div>
+          </FadeSlideIn>
 
           {/* Copy */}
           <div className="flex-1">
@@ -138,24 +131,23 @@ export function AppPreview() {
                 className="text-[clamp(2.6rem,6vw,4.2rem)] leading-none text-foreground mb-5"
                 style={{ fontFamily: "var(--app-font-display)", letterSpacing: "0.06em" }}
               >
-                The Rescue, Live in Your Hand
+                See Your Mechanic Coming
               </h2>
             </FadeSlideIn>
             <FadeSlideIn delay={0.12}>
               <p className="text-muted-foreground text-base leading-relaxed mb-8 max-w-md">
-                Watch your mechanic approach in real time. Talk to them the moment
-                they accept — audio call and chat built in, no number sharing.
-                Pay in-app when the job is done.
+                Follow your mechanic on the map. Call or chat in the app
+                without sharing your number. Pay in the app when the job is done.
               </p>
             </FadeSlideIn>
 
             <FadeSlideIn delay={0.17}>
               <div className="space-y-3 mb-10">
                 {[
-                  "Live mechanic tracking with ETA",
-                  "In-app audio call and chat",
-                  "Razorpay payment — itemized bill",
-                  "Two-sided ratings after every job",
+                  "Track your mechanic and see the arrival time",
+                  "Call and chat in the app",
+                  "Pay in the app — clear bill with every charge listed",
+                  "Rate each other after every job",
                 ].map((feat) => (
                   <div key={feat} className="flex items-center gap-3 text-sm text-muted-foreground">
                     <PiCheckCircle size={16} className="text-primary shrink-0" />

@@ -1,5 +1,5 @@
-import { motion, Variants } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotionConfig, Variants } from "framer-motion";
+import { useEffect, useRef } from "react";
 import { LINKS, scrollToAnchor } from "@/lib/links";
 import { PiCaretDown, PiCheckCircle, PiWrench } from "react-icons/pi";
 
@@ -14,12 +14,12 @@ import { PiCaretDown, PiCheckCircle, PiWrench } from "react-icons/pi";
 const PATH_D = "M 150 28 C 175 75, 55 90, 80 140 C 105 190, 48 200, 100 240";
 
 function RouteScene() {
+  const reduceMotion = useReducedMotionConfig();
   // Invisible geometry reference path — never rendered with stroke
   const measureRef = useRef<SVGPathElement>(null);
   // The glowing comet-tail stroke path
   const tailRef = useRef<SVGPathElement>(null);
-  // Mechanic icon position driven by RAF
-  const [mechPos, setMechPos] = useState<{ x: number; y: number }>({ x: 150, y: 28 });
+  const mechanicRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef<number | null>(null);
   const startRef = useRef<number | null>(null);
 
@@ -27,9 +27,12 @@ function RouteScene() {
   const TAIL_FRAC = 0.30; // 30% of path length glows behind icon
 
   useEffect(() => {
+    if (reduceMotion) return;
+
     const measure = measureRef.current;
     const tail = tailRef.current;
-    if (!measure || !tail) return;
+    const mechanic = mechanicRef.current;
+    if (!measure || !tail || !mechanic) return;
 
     const L = measure.getTotalLength();
     const tailLen = L * TAIL_FRAC;
@@ -44,9 +47,9 @@ function RouteScene() {
       if (!startRef.current) startRef.current = ts;
       const t = ((ts - startRef.current) % LOOP_MS) / LOOP_MS; // 0 → 1 per loop
 
-      // Icon follows path
+      // Move only the compositor-friendly transform, never layout properties.
       const pt = measure.getPointAtLength(L * t);
-      setMechPos({ x: pt.x, y: pt.y });
+      mechanic.style.transform = `translate3d(${pt.x}px, ${pt.y}px, 0) translate(-50%, -50%)`;
 
       // Slide tail so its END aligns with icon at progress t:
       // offset = L - t×L  →  when t=0, offset=L (hidden); t=1, offset=0 (at end)
@@ -57,7 +60,7 @@ function RouteScene() {
 
     rafRef.current = requestAnimationFrame(tick);
     return () => { if (rafRef.current) cancelAnimationFrame(rafRef.current); };
-  }, []);
+  }, [reduceMotion]);
 
   return (
     <div className="relative select-none" style={{ width: 220, height: 280 }} aria-hidden="true">
@@ -111,16 +114,24 @@ function RouteScene() {
           fill="none"
           stroke="hsl(26 88% 52% / 0.5)"
           strokeWidth="1.5"
-          animate={{ r: [14, 32], opacity: [0.55, 0] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut" }}
+          style={{ transformOrigin: "100px 240px" }}
+          initial={reduceMotion ? false : { transform: "scale(1)" }}
+          animate={reduceMotion
+            ? { opacity: 0.3 }
+            : { transform: ["scale(1)", "scale(2.3)"], opacity: [0.55, 0] }}
+          transition={reduceMotion ? { duration: 0 } : { duration: 2.2, repeat: Infinity, ease: "easeOut" }}
         />
         <motion.circle
           cx="100" cy="240" r="14"
           fill="none"
           stroke="hsl(26 88% 52% / 0.3)"
           strokeWidth="1"
-          animate={{ r: [14, 40], opacity: [0.3, 0] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut", delay: 0.75 }}
+          style={{ transformOrigin: "100px 240px" }}
+          initial={reduceMotion ? false : { transform: "scale(1)" }}
+          animate={reduceMotion
+            ? { opacity: 0.2 }
+            : { transform: ["scale(1)", "scale(2.85)"], opacity: [0.3, 0] }}
+          transition={reduceMotion ? { duration: 0 } : { duration: 2.2, repeat: Infinity, ease: "easeOut", delay: 0.75 }}
         />
         {/* Pin circle */}
         <circle cx="100" cy="240" r="13" fill="hsl(26 88% 52%)" filter="url(#pinGlow)" />
@@ -135,12 +146,11 @@ function RouteScene() {
 
       {/* ── Mechanic icon — position driven by RAF ── */}
       <div
-        className="absolute pointer-events-none z-10"
+        ref={mechanicRef}
+        className="absolute left-0 top-0 pointer-events-none z-10"
         style={{
-          left: mechPos.x,
-          top: mechPos.y,
-          transform: "translate(-50%, -50%)",
-          willChange: "left, top",
+          transform: "translate3d(150px, 28px, 0) translate(-50%, -50%)",
+          willChange: reduceMotion ? "auto" : "transform",
         }}
       >
         {/* Soft glow halo */}
@@ -174,9 +184,10 @@ function RouteScene() {
    DispatchCard
    ───────────────────────────────────────────────────────────────────────── */
 function DispatchCard() {
+  const reduceMotion = useReducedMotionConfig();
   const steps = [
     { label: "Request sent", done: true },
-    { label: "Mechanic matched", done: true },
+    { label: "Mechanic found", done: true },
     { label: "Mechanic · 12 min", done: false, active: true },
   ];
 
@@ -222,8 +233,8 @@ function DispatchCard() {
             </span>
             {s.active && (
               <motion.span
-                animate={{ opacity: [1, 0.25, 1] }}
-                transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+                animate={reduceMotion ? { opacity: 1 } : { opacity: [1, 0.25, 1] }}
+                transition={reduceMotion ? { duration: 0 } : { duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
                 className="ml-auto text-[10px] font-bold text-primary"
               >
                 ●
@@ -251,20 +262,21 @@ function DispatchCard() {
    Hero
    ───────────────────────────────────────────────────────────────────────── */
 export function Hero() {
+  const reduceMotion = useReducedMotionConfig();
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.11, delayChildren: 0.1 },
+      transition: reduceMotion ? { duration: 0 } : { staggerChildren: 0.08, delayChildren: 0.06 },
     },
   };
 
   const lineVariants: Variants = {
-    hidden: { y: 40, opacity: 0 },
+    hidden: { transform: "translateY(40px)", opacity: 0 },
     visible: {
-      y: 0,
+      transform: "translateY(0px)",
       opacity: 1,
-      transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+      transition: reduceMotion ? { duration: 0 } : { duration: 0.65, ease: [0.23, 1, 0.32, 1] },
     },
   };
 
@@ -289,29 +301,29 @@ export function Hero() {
           <motion.div
             className="flex-1 text-center lg:text-left"
             variants={containerVariants}
-            initial="hidden"
+            initial={reduceMotion ? false : "hidden"}
             animate="visible"
           >
             <motion.div variants={lineVariants} className="flex justify-center lg:justify-start mb-7">
               <span className="pill-tag">
                 <span className="live-dot shrink-0" />
-                On-Demand across India
+                Help across India
               </span>
             </motion.div>
 
             <div className="overflow-hidden mb-1">
               <motion.h1
                 variants={lineVariants}
-                className="text-[clamp(4rem,10.5vw,8rem)] leading-[0.92] text-foreground"
+                className="text-[clamp(3.25rem,10.5vw,8rem)] leading-[0.92] text-foreground"
                 style={{ fontFamily: "var(--app-font-display)", letterSpacing: "0.06em" }}
               >
-                Your Bike
+                Your Vehicle
               </motion.h1>
             </div>
             <div className="overflow-hidden mb-1">
               <motion.div
                 variants={lineVariants}
-                className="text-[clamp(4rem,10.5vw,8rem)] leading-[0.92] text-primary"
+                className="text-[clamp(3.25rem,10.5vw,8rem)] leading-[0.92] text-primary"
                 style={{ fontFamily: "var(--app-font-display)", letterSpacing: "0.06em" }}
               >
                 Breaks.
@@ -320,7 +332,7 @@ export function Hero() {
             <div className="overflow-hidden mb-9">
               <motion.div
                 variants={lineVariants}
-                className="text-[clamp(4rem,10.5vw,8rem)] leading-[0.92] text-foreground"
+                className="text-[clamp(3.25rem,10.5vw,8rem)] leading-[0.92] text-foreground"
                 style={{ fontFamily: "var(--app-font-display)", letterSpacing: "0.06em" }}
               >
                 MechZie Arrives.
@@ -331,8 +343,8 @@ export function Hero() {
               variants={lineVariants}
               className="text-base md:text-lg text-muted-foreground mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed"
             >
-              A verified mechanic dispatched to your location. Live tracking,
-              in-app call, and digital payment — the complete rescue in your pocket.
+              A verified mechanic comes to you. Track them live, call or chat in
+              the app, and pay securely — all from your phone.
             </motion.p>
 
             <motion.div
@@ -361,7 +373,7 @@ export function Hero() {
               variants={lineVariants}
               className="mt-8 flex flex-wrap items-center gap-4 justify-center lg:justify-start"
             >
-              {["Document-verified mechanics", "Razorpay payment", "Firebase OTP"].map((t) => (
+              {["ID-checked mechanics", "Pay in the app", "Phone verification"].map((t) => (
                 <span key={t} className="flex items-center gap-1.5 text-xs text-muted-foreground">
                   <PiCheckCircle size={13} className="text-primary shrink-0" />
                   {t}
@@ -372,9 +384,10 @@ export function Hero() {
 
           {/* Right — animated route scene + dispatch card */}
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.35 }}
+            data-testid="hero-visual"
+            initial={reduceMotion ? false : { opacity: 0, transform: "translateX(40px)" }}
+            animate={{ opacity: 1, transform: "translateX(0px)" }}
+            transition={{ duration: reduceMotion ? 0 : 0.75, ease: [0.23, 1, 0.32, 1], delay: reduceMotion ? 0 : 0.25 }}
             className="flex-1 flex flex-col items-center gap-4 w-full max-w-sm lg:max-w-none"
           >
             <RouteScene />
@@ -386,9 +399,18 @@ export function Hero() {
 
       {/* Scroll cue */}
       <motion.div
-        animate={{ y: [0, 8, 0] }}
-        transition={{ repeat: Infinity, duration: 2.4, ease: "easeInOut" }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted-foreground"
+        animate={reduceMotion
+          ? { opacity: 0.65, transform: "translateX(-50%)" }
+          : {
+              opacity: [0.65, 1, 0.65],
+              transform: [
+                "translateX(-50%) translateY(0px)",
+                "translateX(-50%) translateY(8px)",
+                "translateX(-50%) translateY(0px)",
+              ],
+            }}
+        transition={reduceMotion ? { duration: 0 } : { repeat: Infinity, duration: 2.4, ease: "easeInOut" }}
+        className="absolute bottom-8 left-1/2 text-muted-foreground"
         aria-hidden="true"
       >
         <PiCaretDown size={24} />

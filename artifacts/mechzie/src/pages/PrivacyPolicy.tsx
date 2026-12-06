@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { PageReveal } from "@/components/ui/card-animations";
 import { Shield, Eye, Lock, FileText, Globe, ArrowLeft } from "lucide-react";
 import { Link } from "wouter";
 
@@ -14,6 +15,7 @@ export default function PrivacyPolicy() {
       <Navbar />
 
       <main className="container mx-auto px-6 pt-32 pb-24 relative z-10 max-w-4xl">
+        <PageReveal>
         {/* Navigation Breadcrumb */}
         <div className="flex items-center gap-2 text-sm text-muted-foreground mb-8">
           <Link href="/" className="hover:text-primary transition-colors flex items-center gap-1">
@@ -57,14 +59,14 @@ export default function PrivacyPolicy() {
               <h2 className="text-2xl font-bold text-foreground">2. Information We Collect</h2>
             </div>
             <p className="text-muted-foreground leading-relaxed">
-              We collect information to provide a seamless and secure roadside assistance experience. This includes:
+              We collect information to provide a safe and easy roadside assistance experience. This includes:
             </p>
             <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
               <li><strong className="text-foreground font-semibold">Account Information:</strong> Name, phone number, email address, and login credentials when you sign up.</li>
-              <li><strong className="text-foreground font-semibold">Location Data:</strong> Real-time GPS location (crucial for locating your vehicle and routing the nearest mechanic to your exact location). You can enable or disable location tracking via device settings.</li>
-              <li><strong className="text-foreground font-semibold">Vehicle Details:</strong> Vehicle make, model, year, license plate, and fuel type to ensure matching with correct spare parts and mechanics.</li>
+              <li><strong className="text-foreground font-semibold">Location Data:</strong> Real-time GPS location (needed to find your vehicle and send the nearest mechanic to you). You can turn location tracking on or off in your device settings.</li>
+              <li><strong className="text-foreground font-semibold">Vehicle Details:</strong> Vehicle make, model, year, license plate, and fuel type, so we can match the right spare parts and mechanic.</li>
               <li><strong className="text-foreground font-semibold">Service Requests:</strong> Photos, text descriptions of breakdown problems, and communication history with the mechanic.</li>
-              <li><strong className="text-foreground font-semibold">Payment Details:</strong> Transaction details, payment methods, and billing information processed securely via certified third-party payment gateways.</li>
+              <li><strong className="text-foreground font-semibold">Payment Details:</strong> Transaction details, payment methods, and billing information, handled securely by certified payment providers.</li>
             </ul>
           </section>
 
@@ -79,10 +81,10 @@ export default function PrivacyPolicy() {
               We use the collected information for the following purposes:
             </p>
             <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-              <li>To locate, dispatch, and navigate the nearest partner mechanic to your breakdown site.</li>
-              <li>To create and manage your user account, verify phone numbers via OTP, and facilitate secure payments.</li>
-              <li>To send real-time notification alerts regarding mechanic assignment, location updates, and arrival estimations.</li>
-              <li>To improve and optimize our app performance, customer support service, and platform features.</li>
+              <li>To find, send, and guide the nearest partner mechanic to where you broke down.</li>
+              <li>To create and manage your account, verify your phone number with a one-time code, and process payments securely.</li>
+              <li>To send you updates when a mechanic is assigned, where they are, and when they will arrive.</li>
+              <li>To improve our app, customer support, and features.</li>
               <li>To ensure safety and prevent fraudulent bookings or activities.</li>
             </ul>
           </section>
@@ -98,7 +100,7 @@ export default function PrivacyPolicy() {
               We take the security of your data seriously. We share your information with mechanics and service partners only to the extent necessary to deliver roadside assistance. We employ industry-standard encryption, SSL, and firewalls to prevent unauthorized access or disclosure.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              We do not sell, rent, or trade your personal data to third parties for marketing purposes. Your location data is shared with the dispatched mechanic only while servicing your booking.
+              We do not sell, rent, or trade your personal data to third parties for marketing purposes. Your location is shared with the mechanic assigned to you only while your booking is being handled.
             </p>
           </section>
 
@@ -147,6 +149,7 @@ export default function PrivacyPolicy() {
             </div>
           </div>
         </div>
+        </PageReveal>
       </main>
 
       <Footer />

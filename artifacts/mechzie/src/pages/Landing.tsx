@@ -6,8 +6,10 @@ import { HowItWorks } from "@/components/HowItWorks";
 import { WhyMechZie } from "@/components/WhyMechZie";
 import { AppPreview } from "@/components/AppPreview";
 import { SOSShowcase } from "@/components/SOSShowcase";
+import { Team } from "@/components/Team";
 import { Footer } from "@/components/Footer";
 import { LoadingScreen } from "@/components/LoadingScreen";
+import { scrollToAnchor } from "@/lib/links";
 
 export default function Landing() {
   // Honor a #anchor in the URL (e.g. arriving from the privacy page's nav)
@@ -16,7 +18,7 @@ export default function Landing() {
     const id = window.location.hash.replace(/^#/, "");
     if (!id) return;
     const t = window.setTimeout(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      scrollToAnchor(`#${id}`);
     }, 300);
     return () => window.clearTimeout(t);
   }, []);
@@ -33,6 +35,7 @@ export default function Landing() {
         <WhyMechZie />
         <AppPreview />
         <SOSShowcase />
+        <Team />
       </main>
 
       <Footer />

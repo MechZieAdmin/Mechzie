@@ -6,18 +6,18 @@ import { LINKS } from "@/lib/links";
 const benefits = [
   {
     Icon: PiWallet,
-    title: "In-App Wallet & UPI Payouts",
-    desc: "Earnings go directly to your wallet. Link your UPI account and withdraw on your schedule — no waiting for weekly settlements.",
+    title: "Wallet & UPI Cash Out",
+    desc: "Your earnings go straight into your wallet. Link UPI and cash out whenever you like — no waiting for a weekly payment.",
   },
   {
     Icon: PiShieldCheck,
-    title: "Build Your Verified Profile",
-    desc: "Document verification before your first job. Riders see your rating and specialty — trust you build carries forward.",
+    title: "Build a Trusted Profile",
+    desc: "We check your documents before your first job. Riders see your rating and what you're good at.",
   },
   {
     Icon: PiWrench,
-    title: "Jobs Dispatched to You",
-    desc: "Nearby requests appear in real time. The first mechanic to accept gets the job — active mechanics earn more.",
+    title: "New Jobs Come to You",
+    desc: "Requests near you show up right away. The first mechanic to accept gets the job — the more you stay online, the more you earn.",
   },
 ];
 
@@ -50,9 +50,8 @@ export function SOSShowcase() {
             </FadeSlideIn>
             <FadeSlideIn delay={0.12}>
               <p className="text-muted-foreground text-base leading-relaxed mb-8 max-w-sm">
-                Join MechZie and earn on your own schedule. Verified mechanics
-                get dispatched jobs, manage earnings in a built-in wallet, and
-                withdraw via UPI.
+                Join MechZie and earn when you want. Verified mechanics get job
+                requests, keep earnings in a built-in wallet, and cash out by UPI.
               </p>
             </FadeSlideIn>
             <FadeSlideIn delay={0.18}>

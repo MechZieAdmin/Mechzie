@@ -17,6 +17,7 @@ export const LINKS = {
     whyUs: "#why-us",
     app: "#app",
     partner: "#partner",
+    team: "#team",
   },
   /** wouter routes (already registered in App.tsx). */
   routes: {
@@ -32,6 +33,12 @@ export const LINKS = {
   },
 } as const;
 
+export function isLandingRoute(pathname: string) {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  const normalizedPath = pathname.replace(/\/$/, "") || "/";
+  return normalizedPath === (base || "/");
+}
+
 /**
  * Smooth-scroll to an in-page anchor by id. These sections only exist on the
  * home page, so when the user is on another route (privacy/terms) we navigate
@@ -41,10 +48,14 @@ export function scrollToAnchor(anchor: string) {
   const id = anchor.replace(/^#/, "");
   const el = document.getElementById(id);
   if (el) {
-    el.scrollIntoView({ behavior: "smooth" });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
     return;
   }
-  // Not on the home page (or section not yet mounted) — go home, then scroll.
+  // A missing local target (including an unknown hash) is a no-op. Only
+  // privacy/terms/other routes need the home-navigation fallback.
+  if (isLandingRoute(window.location.pathname)) return;
+
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   window.location.assign(`${base}/${anchor}`);
 }

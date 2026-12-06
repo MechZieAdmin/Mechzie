@@ -14,6 +14,7 @@ const QUICK_LINKS: { label: string; anchor: string }[] = [
   { label: "Services", anchor: LINKS.anchors.services },
   { label: "How It Works", anchor: LINKS.anchors.howItWorks },
   { label: "Why MechZie", anchor: LINKS.anchors.whyUs },
+  { label: "Team", anchor: LINKS.anchors.team },
 ];
 
 export function Footer() {
@@ -33,8 +34,9 @@ export function Footer() {
               </span>
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed max-w-xs mb-6">
-              On-demand roadside mechanic dispatch for India. A verified mechanic
-              dispatched, tracked, and paid through the app — not a directory.
+              Roadside mechanic help across India. A verified mechanic comes to
+              you, you track them live, and you pay in the app — not just a list
+              of numbers.
             </p>
 
             {/* Contact */}
@@ -86,7 +88,7 @@ export function Footer() {
               {QUICK_LINKS.map((l) => (
                 <li key={l.anchor}>
                   <a
-                    href={`#${l.anchor}`}
+                    href={l.anchor}
                     onClick={(e) => { e.preventDefault(); scrollToAnchor(l.anchor); }}
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors"
                   >

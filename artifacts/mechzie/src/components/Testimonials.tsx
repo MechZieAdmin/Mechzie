@@ -13,27 +13,27 @@ const pillars = [
   {
     Icon: PiShieldCheck,
     title: "Verified mechanics only",
-    desc: "Every mechanic's documents are reviewed by our team before they can go online and take a single job.",
+    desc: "Our team checks every mechanic's documents before they can go online and take a single job.",
   },
   {
     Icon: PiLightning,
-    title: "First to accept is dispatched",
-    desc: "Your request goes to nearby available mechanics at once — the first to accept is assigned instantly. No calling one by one.",
+    title: "The first to accept comes to you",
+    desc: "We send your request to nearby mechanics at the same time. The first to accept comes to you — no calling around.",
   },
   {
     Icon: PiMapPin,
-    title: "Live tracking to your location",
-    desc: "Watch your mechanic move toward you in real time, with an ETA you can actually plan around.",
+    title: "Live tracking all the way",
+    desc: "Follow your mechanic on the map and see exactly when they'll arrive.",
   },
   {
     Icon: PiPhoneCall,
     title: "Talk in the app",
-    desc: "Audio call and chat are built into every job, so you can explain the problem without sharing your number.",
+    desc: "Call or chat inside the app, so you can explain the problem without sharing your number.",
   },
   {
     Icon: PiCreditCard,
-    title: "Transparent digital payment",
-    desc: "Pay securely in the app with Razorpay. Itemized line items, no haggling on the roadside.",
+    title: "Clear, in-app payment",
+    desc: "Pay safely in the app. You see every charge before you pay — no arguing at the roadside.",
   },
   {
     Icon: PiLifebuoy,
@@ -63,7 +63,7 @@ export function Testimonials() {
           </FadeSlideIn>
           <FadeSlideIn delay={0.12}>
             <p className="text-muted-foreground text-base leading-relaxed max-w-md">
-              Not promises — the actual mechanisms behind every rescue.
+              Not promises — here's how it actually works.
             </p>
           </FadeSlideIn>
         </div>

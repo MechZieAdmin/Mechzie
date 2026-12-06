@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { PageReveal } from "@/components/ui/card-animations";
 import { FileText, ShieldAlert, CreditCard, Scale, HelpCircle, ArrowLeft } from "lucide-react";
 import { Link } from "wouter";
 
@@ -14,6 +15,7 @@ export default function TermsAndConditions() {
       <Navbar />
 
       <main className="container mx-auto px-6 pt-32 pb-24 relative z-10 max-w-4xl">
+        <PageReveal>
         {/* Navigation Breadcrumb */}
         <div className="flex items-center gap-2 text-sm text-muted-foreground mb-8">
           <Link href="/" className="hover:text-primary transition-colors flex items-center gap-1">
@@ -57,10 +59,10 @@ export default function TermsAndConditions() {
               <h2 className="text-2xl font-bold text-foreground">2. The Services</h2>
             </div>
             <p className="text-muted-foreground leading-relaxed">
-              MechZie operates an on-demand vehicle repair and roadside assistance aggregation platform. The Services enable users to request and schedule vehicle repair, towing, or maintenance services with independent third-party providers (referred to as &quot;Independent Mechanics&quot;).
+              MechZie runs an app that connects you with independent mechanics for on-demand vehicle repair and roadside help. The Services let users request and schedule vehicle repair, towing, or maintenance with independent third-party providers (referred to as &quot;Independent Mechanics&quot;).
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              You acknowledge that MechZie does not directly employ vehicle mechanics or provide vehicle repair/maintenance services. All services are performed by third-party independent technicians who are not employees or agents of MechZie.
+              You acknowledge that MechZie does not directly employ vehicle mechanics or provide vehicle repair/maintenance services. All services are performed by independent third-party mechanics who are not employees or agents of MechZie.
             </p>
           </section>
 
@@ -87,12 +89,12 @@ export default function TermsAndConditions() {
               <h2 className="text-2xl font-bold text-foreground">4. Bookings, Payments, and Cancellations</h2>
             </div>
             <p className="text-muted-foreground leading-relaxed">
-              You understand that use of the Services may result in charges to you for the services or goods you receive from an Independent Mechanic (&quot;Charges&quot;). MechZie will facilitate your payment of the applicable Charges on behalf of the Independent Mechanic.
+              You understand that use of the Services may result in charges to you for the services or goods you receive from an Independent Mechanic (&quot;Charges&quot;). MechZie will process your payment of the applicable Charges on behalf of the Independent Mechanic.
             </p>
             <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
               <li><strong className="text-foreground font-semibold">Pricing:</strong> Standard diagnostics and service fees are visible in the app prior to booking. Extra spare parts and additional labor charges will be discussed and approved by you before the mechanic begins repairs.</li>
-              <li><strong className="text-foreground font-semibold">Taxes:</strong> All payments facilitated by MechZie are inclusive of applicable taxes unless stated otherwise.</li>
-              <li><strong className="text-foreground font-semibold">Cancellation Policy:</strong> A cancellation fee may apply if you cancel a service request after a mechanic has already been dispatched and is en route to your location.</li>
+              <li><strong className="text-foreground font-semibold">Taxes:</strong> All payments processed by MechZie are inclusive of applicable taxes unless stated otherwise.</li>
+              <li><strong className="text-foreground font-semibold">Cancellation Policy:</strong> A cancellation fee may apply if you cancel a service request after a mechanic has already been assigned and is on the way to you.</li>
             </ul>
           </section>
 
@@ -140,6 +142,7 @@ export default function TermsAndConditions() {
             </div>
           </div>
         </div>
+        </PageReveal>
       </main>
 
       <Footer />
