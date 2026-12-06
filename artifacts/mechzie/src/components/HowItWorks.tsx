@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotionConfig, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { PiMapPin, PiUserCheck, PiThumbsUp } from "react-icons/pi";
 import { FadeSlideIn } from "@/components/ui/card-animations";
@@ -6,31 +6,32 @@ import { FadeSlideIn } from "@/components/ui/card-animations";
 const steps = [
   {
     Icon: PiMapPin,
-    title: "Share Your Location",
-    desc: "Open the app, describe the issue, and drop your pin. The request goes out in under 60 seconds.",
-    detail: "Works anywhere in India · No address memorization needed",
+    title: "Tell Us Where You Are",
+    desc: "Open the app, describe the problem, and drop your pin. Your request goes out in under 60 seconds.",
+    detail: "Works anywhere in India · No address needed",
   },
   {
     Icon: PiUserCheck,
-    title: "Mechanic Dispatched",
-    desc: "Nearby verified mechanics receive your request simultaneously. The first to accept is assigned — atomic dispatch, no delays.",
-    detail: "Document-verified · Live ETA the moment they accept",
+    title: "A Mechanic Comes to You",
+    desc: "Mechanics near you get your request at the same time. The first one to accept comes straight to you — no calling around.",
+    detail: "ID-checked · Live arrival time once they accept",
   },
   {
     Icon: PiThumbsUp,
     title: "Fixed. Paid. Back on Road.",
-    desc: "Your mechanic fixes it on the spot. Pay with Razorpay in the app — itemized, no roadside haggling.",
-    detail: "Razorpay · UPI · In-app call and chat throughout",
+    desc: "Your mechanic fixes it on the spot. Pay in the app — you see the full bill, so there's no arguing over price at the roadside.",
+    detail: "Pay by UPI or card · Call and chat in the app",
   },
 ];
 
 export function HowItWorks() {
+  const reduceMotion = useReducedMotionConfig();
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start 80%", "end 50%"],
   });
-  const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const lineTransform = useTransform(scrollYProgress, (progress) => `scaleY(${progress})`);
 
   return (
     <section id="how-it-works" className="py-28 bg-background relative overflow-hidden">
@@ -47,12 +48,12 @@ export function HowItWorks() {
               className="text-[clamp(2.6rem,6vw,4.2rem)] leading-none text-foreground mb-5"
               style={{ fontFamily: "var(--app-font-display)", letterSpacing: "0.06em" }}
             >
-              Three Steps to Fixed
+              Fixed in Three Steps
             </h2>
           </FadeSlideIn>
           <FadeSlideIn delay={0.12}>
             <p className="text-muted-foreground text-base leading-relaxed max-w-md">
-              From stranded to back-on-road — the complete sequence inside the app.
+              From stuck on the road to back on it — here is exactly what happens in the app.
             </p>
           </FadeSlideIn>
         </div>
@@ -63,7 +64,7 @@ export function HowItWorks() {
           <div className="hidden md:block absolute left-7 top-10 bottom-10 w-px bg-border overflow-hidden">
             <motion.div
               className="w-full origin-top bg-primary"
-              style={{ scaleY: lineScale, height: "100%" }}
+              style={{ transform: reduceMotion ? "scaleY(1)" : lineTransform, height: "100%" }}
             />
           </div>
 
@@ -74,16 +75,16 @@ export function HowItWorks() {
                   {/* Node */}
                   <div className="flex flex-col items-center shrink-0">
                     <motion.div
-                      initial={{ scale: 0.4, opacity: 0 }}
-                      whileInView={{ scale: 1, opacity: 1 }}
+                      initial={reduceMotion ? { opacity: 0 } : { transform: "scale(0.94)", opacity: 0 }}
+                      whileInView={reduceMotion ? { opacity: 1 } : { transform: "scale(1)", opacity: 1 }}
                       viewport={{ once: true }}
-                      transition={{
+                      transition={reduceMotion ? { duration: 0.2 } : {
                         type: "spring",
-                        stiffness: 200,
-                        damping: 16,
-                        delay: index * 0.12,
+                        duration: 0.5,
+                        bounce: 0.2,
+                        delay: index * 0.08,
                       }}
-                      whileHover={{ scale: 1.08 }}
+                      whileHover={reduceMotion ? undefined : { transform: "scale(1.04)" }}
                       className="w-14 h-14 rounded-full border-2 border-primary bg-card flex items-center justify-center text-primary shadow-[0_0_20px_hsl(26_88%_52%/0.2)] relative z-10 cursor-default"
                     >
                       <step.Icon size={20} />

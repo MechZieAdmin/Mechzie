@@ -26,10 +26,10 @@ export function ThemeToggle() {
         {isDark ? (
           <motion.span
             key="sun"
-            initial={{ rotate: -60, opacity: 0, scale: 0.6 }}
-            animate={{ rotate: 0, opacity: 1, scale: 1 }}
-            exit={{ rotate: 60, opacity: 0, scale: 0.6 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
+            initial={{ transform: "rotate(-60deg) scale(0.94)", opacity: 0 }}
+            animate={{ transform: "rotate(0deg) scale(1)", opacity: 1 }}
+            exit={{ transform: "rotate(60deg) scale(0.94)", opacity: 0 }}
+            transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
             className="absolute"
           >
             <PiSun size={16} />
@@ -37,10 +37,10 @@ export function ThemeToggle() {
         ) : (
           <motion.span
             key="moon"
-            initial={{ rotate: 60, opacity: 0, scale: 0.6 }}
-            animate={{ rotate: 0, opacity: 1, scale: 1 }}
-            exit={{ rotate: -60, opacity: 0, scale: 0.6 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
+            initial={{ transform: "rotate(60deg) scale(0.94)", opacity: 0 }}
+            animate={{ transform: "rotate(0deg) scale(1)", opacity: 1 }}
+            exit={{ transform: "rotate(-60deg) scale(0.94)", opacity: 0 }}
+            transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
             className="absolute"
           >
             <PiMoon size={16} />

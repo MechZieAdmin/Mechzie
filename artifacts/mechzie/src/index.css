@@ -127,6 +127,9 @@
   --app-font-display: 'Bebas Neue', 'Inter', ui-sans-serif, system-ui, sans-serif;
   --app-font-serif: Georgia, serif;
   --app-font-mono: Menlo, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --radius: 0.625rem;
 
   --shadow-2xs: 0px 1px 3px rgba(0,0,0,.5);
@@ -290,6 +293,8 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .float, .live-dot { animation: none !important; }
+  .team-portrait, .btn-primary, .mechanism-card { transform: none !important; }
 }
 
 /* ─── UTILITIES ─── */
@@ -385,7 +390,7 @@
     font-weight: 600;
     font-family: var(--app-font-sans);
     letter-spacing: 0.015em;
-    transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.16s var(--ease-out);
     box-shadow: 0 4px 20px -4px hsl(26 88% 52% / 0.45);
     cursor: pointer;
     text-decoration: none;
@@ -393,9 +398,13 @@
   .btn-primary:hover {
     background: hsl(26 88% 58%);
     box-shadow: 0 8px 28px -4px hsl(26 88% 52% / 0.65);
-    transform: translateY(-1px);
   }
-  .btn-primary:active { transform: translateY(0); }
+  .btn-primary:active { transform: scale(0.97); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-primary:active { transform: scale(0.97); }
+  }
 
   /* ── Ghost button ── */
   .btn-ghost {
@@ -415,6 +424,14 @@
   .btn-ghost:hover {
     border-color: hsl(var(--primary) / 0.5);
     background: hsl(var(--primary) / 0.05);
+  }
+
+  /* ── Team portrait — gated hover feedback ── */
+  .team-portrait {
+    transition: transform 0.25s var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .team-portrait { transform: scale(1.03); }
   }
 
   /* ── Section accent bar ── */
@@ -474,22 +491,6 @@
     border-radius: 10px;
     transition: border-color 0.2s, box-shadow 0.2s;
   }
-  .spotlight-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(
-      280px circle at var(--mouse-x) var(--mouse-y),
-      hsl(26 88% 52% / 0.10),
-      transparent 65%
-    );
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .spotlight-card:hover::before { opacity: 1; }
   .spotlight-card:hover {
     border-color: hsl(var(--primary) / 0.35);
     box-shadow: 0 8px 32px -8px hsl(var(--primary) / 0.15);
@@ -507,6 +508,8 @@
   .mechanism-card:hover {
     border-color: hsl(var(--primary) / 0.35);
     box-shadow: 0 8px 32px -8px hsl(var(--primary) / 0.12);
-    transform: translateY(-2px);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .mechanism-card:hover { transform: translateY(-2px); }
   }
 }

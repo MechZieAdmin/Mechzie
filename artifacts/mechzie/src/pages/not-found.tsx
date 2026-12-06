@@ -1,11 +1,12 @@
 import { Link } from "wouter";
 import { Compass } from "lucide-react";
 import { LINKS } from "@/lib/links";
+import { PageReveal } from "@/components/ui/card-animations";
 
 export default function NotFound() {
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-background text-foreground px-6">
-      <div className="text-center max-w-md">
+      <PageReveal className="text-center max-w-md">
         <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
           <Compass className="h-7 w-7" />
         </div>
@@ -31,7 +32,7 @@ export default function NotFound() {
             Get the app
           </a>
         </div>
-      </div>
+      </PageReveal>
     </div>
   );
 }

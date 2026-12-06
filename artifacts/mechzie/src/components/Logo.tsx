@@ -1,168 +1,30 @@
-import { motion, Variants } from "framer-motion";
+import { motion } from "framer-motion";
 
 interface LogoProps {
   className?: string;
+  /** Rendered height in px; width follows the mark's aspect ratio. */
   size?: number;
   animate?: boolean;
 }
 
+const MARK_ASPECT = 1.8768;
+
+const MARK_PATH =
+  "M 721 2.130 C 697.738 5.260, 684.419 8.224, 664.500 14.704 C 642.307 21.923, 619.717 32.375, 596 46.397 C 590.775 49.486, 582.225 54.148, 577 56.757 L 567.500 61.500 547 62.147 C 535.725 62.503, 450.675 62.842, 358 62.901 C 265.325 62.960, 183.737 63.302, 176.693 63.661 C 164.733 64.271, 163.542 64.519, 158.703 67.411 C 154.387 69.990, 152.934 71.662, 150.010 77.409 C 145.432 86.410, 145.166 94.741, 149.209 102.540 C 152.006 107.937, 158.659 114.678, 164.136 117.665 C 167.359 119.423, 175.955 119.521, 368.681 120.003 L 569.861 120.506 572.681 122.602 C 575.928 125.016, 576.788 129.085, 574.862 132.912 C 569.653 143.261, 545.397 176.363, 537.321 184.146 C 530.736 190.493, 518.443 198.511, 509.729 202.145 L 502.500 205.159 464 206.031 C 442.825 206.510, 335.330 206.924, 225.123 206.951 L 24.745 207 18.621 210.015 C 10.613 213.957, 6.315 218.094, 3.126 224.929 C -3.844 239.864, 2.611 257.495, 18 265.560 C 21.160 267.216, 25.536 267.464, 63 268.109 C 85.825 268.502, 205.983 268.863, 330.019 268.912 L 555.538 269 563.053 265.225 C 576.550 258.444, 586.005 249.906, 592.728 238.428 C 594.316 235.718, 598.214 227.425, 601.391 220 C 614.599 189.125, 627.716 169.269, 647.630 150 C 660.678 137.376, 670.531 130.371, 688 121.300 C 708.238 110.791, 722.770 106.041, 745.666 102.451 C 758.831 100.386, 787.608 100.876, 801.500 103.401 C 827.574 108.140, 856.014 121.279, 880.500 139.898 C 899.228 154.140, 927.696 189.256, 926.792 197 L 926.500 199.500 837.500 200.187 C 788.550 200.564, 745.673 201.164, 742.219 201.520 C 731.720 202.600, 732.545 196.396, 732.217 276.692 C 731.902 354.053, 731.603 350.556, 738.816 353.829 C 742.159 355.345, 751.188 355.528, 836.250 355.802 C 896.387 355.995, 930 356.454, 930 357.080 C 930 361.113, 917.125 381.422, 906.803 393.671 C 873.555 433.127, 832.442 455.114, 782.650 460.069 C 751.259 463.193, 709.867 453.573, 681.625 436.590 C 656.808 421.667, 640.248 406.080, 618.232 376.920 C 612.746 369.654, 601.247 358.003, 594.689 353.066 C 587.965 348.005, 574.981 341.578, 568 339.856 C 563.479 338.741, 532.243 338.500, 392.500 338.500 L 222.500 338.500 217.887 341.212 C 208.384 346.798, 203.987 354.302, 204.022 364.872 C 204.060 376.353, 209.326 384.550, 220.221 390.091 L 225.943 393 272.721 392.995 C 346.540 392.987, 511.401 394.969, 523.304 396.007 C 537.225 397.222, 544.266 400.377, 553.373 409.484 C 563.299 419.410, 574.869 438.354, 576.429 447.235 C 577.353 452.495, 575.450 458.537, 571.519 462.830 L 568.158 466.500 557.329 467.173 C 551.373 467.543, 511.850 468.168, 469.500 468.562 L 392.500 469.277 387.893 471.583 C 376.858 477.106, 371.664 485.357, 371.671 497.351 C 371.676 506.546, 374.059 511.975, 380.871 518.310 C 390.360 527.136, 380.971 526.389, 492.500 527.191 C 546.950 527.583, 593.750 528.153, 596.500 528.459 C 616.573 530.688, 628.645 532.500, 639.500 534.910 C 641.700 535.399, 645.750 536.262, 648.500 536.830 C 651.250 537.397, 662.275 539.885, 673 542.359 C 702.496 549.163, 710.128 550.120, 739.701 550.719 C 779.251 551.521, 804.829 548.726, 834 540.417 C 865.571 531.425, 902.904 513.199, 927.220 494.907 C 999.554 440.494, 1040.154 353.844, 1034.908 265.079 C 1031.540 208.072, 1011.401 153.532, 977.093 108.500 C 969.862 99.010, 942.460 71.459, 931.628 62.789 C 889.652 29.192, 840.614 9.304, 783 2.513 C 769.280 0.896, 731.886 0.665, 721 2.130 M 132.488 335.396 C 121.064 340.594, 114.139 352.973, 115.476 365.806 C 116.716 377.702, 121.320 384.539, 132.121 390.521 C 136.802 393.113, 138.473 393.491, 145 393.429 C 154.164 393.342, 159.822 390.915, 166.555 384.182 C 173.369 377.368, 175.299 372.968, 175.408 364 C 175.532 353.868, 173.387 348.602, 166.473 342.063 C 159.002 334.997, 154.313 333.035, 145 333.080 C 139.380 333.106, 136.244 333.687, 132.488 335.396";
+
 export function Logo({ className = "", size = 40, animate = false }: LogoProps) {
-  // Speed lines subtle sliding/charging animation
-  const line1Variants: Variants = {
-    initial: { x: 0 },
-    animate: {
-      x: [0, -6, 0],
-      transition: {
-        repeat: Infinity,
-        duration: 1.8,
-        ease: "easeInOut",
-      },
-    },
-  };
-
-  const line2Variants: Variants = {
-    initial: { x: 0 },
-    animate: {
-      x: [0, -10, 0],
-      transition: {
-        repeat: Infinity,
-        duration: 1.8,
-        ease: "easeInOut",
-        delay: 0.2,
-      },
-    },
-  };
-
-  const line3Variants: Variants = {
-    initial: { x: 0 },
-    animate: {
-      x: [0, -8, 0],
-      transition: {
-        repeat: Infinity,
-        duration: 1.8,
-        ease: "easeInOut",
-        delay: 0.4,
-      },
-    },
-  };
-
-  const dotVariants: Variants = {
-    initial: { scale: 1, opacity: 1 },
-    animate: {
-      scale: [1, 0.8, 1],
-      opacity: [1, 0.7, 1],
-      transition: {
-        repeat: Infinity,
-        duration: 1.8,
-        ease: "easeInOut",
-        delay: 0.3,
-      },
-    },
-  };
-
-  const line4Variants: Variants = {
-    initial: { x: 0 },
-    animate: {
-      x: [0, -5, 0],
-      transition: {
-        repeat: Infinity,
-        duration: 1.8,
-        ease: "easeInOut",
-        delay: 0.6,
-      },
-    },
-  };
-
-  // Subtle rotation or pulse for the wrench head
-  const wrenchVariants: Variants = {
-    initial: { rotate: 0 },
-    animate: {
-      rotate: 360,
-      transition: {
-        repeat: Infinity,
-        duration: 8,
-        ease: "linear",
-      },
-    },
-  };
-
   return (
-    <svg
-      width={size}
+    <motion.svg
+      width={Math.round(size * MARK_ASPECT)}
       height={size}
-      viewBox="0 0 200 200"
+      viewBox="0 0 1036 552"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
+      animate={animate ? { opacity: [0.7, 1, 0.7] } : undefined}
+      transition={animate ? { duration: 1.6, repeat: Infinity, ease: "easeInOut" } : undefined}
     >
-      <defs>
-        <mask id="wrench-mask-logo">
-          {/* Keep everything inside the white rect, subtract the black shapes */}
-          <rect width="200" height="200" fill="white" />
-          <circle cx="140" cy="100" r="22" fill="black" />
-          <rect x="140" y="86" width="50" height="28" fill="black" />
-        </mask>
-      </defs>
-
-      {/* Speed lines (left side) */}
-      <motion.path
-        d="M 55 76 L 120 76"
-        stroke="currentColor"
-        strokeWidth="12"
-        strokeLinecap="round"
-        variants={animate ? line1Variants : undefined}
-        initial="initial"
-        animate="animate"
-      />
-      <motion.path
-        d="M 15 100 L 110 100"
-        stroke="currentColor"
-        strokeWidth="12"
-        strokeLinecap="round"
-        variants={animate ? line2Variants : undefined}
-        initial="initial"
-        animate="animate"
-      />
-      <motion.path
-        d="M 65 124 L 120 124"
-        stroke="currentColor"
-        strokeWidth="12"
-        strokeLinecap="round"
-        variants={animate ? line3Variants : undefined}
-        initial="initial"
-        animate="animate"
-      />
-      <motion.circle
-        cx="40"
-        cy="124"
-        r="6"
-        fill="currentColor"
-        variants={animate ? dotVariants : undefined}
-        initial="initial"
-        animate="animate"
-      />
-      <motion.path
-        d="M 100 145 L 135 145"
-        stroke="currentColor"
-        strokeWidth="12"
-        strokeLinecap="round"
-        variants={animate ? line4Variants : undefined}
-        initial="initial"
-        animate="animate"
-      />
-
-      {/* Wrench head circle (right side) */}
-      <motion.circle
-        cx="140"
-        cy="100"
-        r="45"
-        fill="currentColor"
-        mask="url(#wrench-mask-logo)"
-        style={{ originX: "140px", originY: "100px" }}
-        variants={animate ? wrenchVariants : undefined}
-        initial="initial"
-        animate="animate"
-      />
-    </svg>
+      <path d={MARK_PATH} fill="currentColor" />
+    </motion.svg>
   );
 }

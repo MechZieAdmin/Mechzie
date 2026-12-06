@@ -7,28 +7,28 @@ import {
   PiBatteryChargingVertical,
   PiDropHalf,
 } from "react-icons/pi";
-import { SpotlightCard, TiltCard, StaggeredGrid, staggerItem } from "@/components/ui/card-animations";
+import { FadeSlideIn, SpotlightCard, TiltCard, StaggeredGrid, staggerItem } from "@/components/ui/card-animations";
 
 const services = [
   {
     Icon: PiWarningCircle,
     title: "Emergency Repair",
-    description: "Rapid response for unexpected breakdowns on the road.",
+    description: "Fast help when your vehicle breaks down on the road.",
   },
   {
     Icon: PiTire,
     title: "Flat Tyre Support",
-    description: "Quick puncture fixes and tube replacements at your location.",
+    description: "Puncture repairs and tube changes wherever you are.",
   },
   {
     Icon: PiTruck,
     title: "Doorstep Service",
-    description: "Routine maintenance and servicing right in your driveway.",
+    description: "Routine servicing at your home or office.",
   },
   {
     Icon: PiEngine,
     title: "Engine Diagnostics",
-    description: "Advanced scanning to identify and fix engine issues.",
+    description: "Computer checks to find and fix engine problems.",
   },
   {
     Icon: PiBatteryChargingVertical,
@@ -38,7 +38,7 @@ const services = [
   {
     Icon: PiDropHalf,
     title: "Fuel Assistance",
-    description: "Emergency fuel delivery when you run dry unexpectedly.",
+    description: "Fuel delivered when you run out on the road.",
   },
 ];
 
@@ -50,32 +50,23 @@ export function Services() {
       <div className="container mx-auto px-6">
         {/* Header */}
         <div className="mb-16 max-w-2xl">
-          <motion.span
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="section-divider mb-5"
-          />
-          <motion.h2
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
-            className="text-[clamp(2.6rem,6vw,4.2rem)] leading-none text-foreground mb-5"
-            style={{ fontFamily: "var(--app-font-display)", letterSpacing: "0.06em" }}
-          >
-            What We Fix
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-muted-foreground text-base max-w-lg leading-relaxed"
-          >
-            From minor fixes to major emergencies — a verified mechanic handles
-            everything your bike needs, dispatched to your location.
-          </motion.p>
+          <FadeSlideIn>
+            <span className="section-divider mb-5" />
+          </FadeSlideIn>
+          <FadeSlideIn delay={0.05}>
+            <h2
+              className="text-[clamp(2.6rem,6vw,4.2rem)] leading-none text-foreground mb-5"
+              style={{ fontFamily: "var(--app-font-display)", letterSpacing: "0.06em" }}
+            >
+              What We Fix
+            </h2>
+          </FadeSlideIn>
+          <FadeSlideIn delay={0.1}>
+            <p className="text-muted-foreground text-base max-w-lg leading-relaxed">
+              From small fixes to big breakdowns — a verified mechanic comes to
+              you and handles what your vehicle needs.
+            </p>
+          </FadeSlideIn>
         </div>
 
         {/* Grid with spotlight cards + tilt */}
