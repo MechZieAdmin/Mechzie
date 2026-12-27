@@ -427,18 +427,12 @@
     background: hsl(var(--primary) / 0.05);
   }
 
-  /* ── Team portrait — unified monochrome roster, colour on hover ── */
+  /* ── Team portrait — full-colour roster, subtle zoom on hover ── */
   .team-portrait {
-    transition: transform 0.6s var(--ease-out), filter 0.45s ease;
+    transition: transform 0.6s var(--ease-out);
   }
   @media (hover: hover) and (pointer: fine) {
-    .team-portrait {
-      filter: grayscale(0.92) contrast(1.04) brightness(0.95);
-    }
-    .group:hover .team-portrait {
-      transform: scale(1.045);
-      filter: grayscale(0) contrast(1) brightness(1);
-    }
+    .group:hover .team-portrait { transform: scale(1.045); }
   }
 
   /* ── Section accent bar ── */
