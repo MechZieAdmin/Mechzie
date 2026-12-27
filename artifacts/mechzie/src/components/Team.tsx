@@ -22,6 +22,7 @@ export const teamMembers: TeamMember[] = [
   { name: "A.Ganesh", designation: "Founder", initials: "AG", image: teamPhoto("ganesh.jpeg") },
   { name: "Vignan Muraharirao", designation: "Co-Founder", initials: "VM", image: teamPhoto("vignan.jpeg") },
   { name: "Ananth", designation: "CTO", initials: "A", image: teamPhoto("ananth.jpeg") },
+  { name: "Siva Santosh", designation: "Platform Engineer", initials: "SS", image: teamPhoto("siva-santosh.jpeg") },
   { name: "Thrishank Chintham", designation: "Full Stack Developer", initials: "TC", image: teamPhoto("thrishank.jpeg") },
   { name: "Jyotish Kumar Borra", designation: "UI/UX Developer", initials: "JB", image: teamPhoto("jyotish.jpeg") },
   { name: "Sudarshan", designation: "Flutter Developer", initials: "S", image: teamPhoto("sudarshan.jpeg") },

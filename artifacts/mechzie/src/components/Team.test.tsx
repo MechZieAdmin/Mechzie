@@ -6,6 +6,7 @@ const approvedMembers = [
   ["A.Ganesh", "Founder", "AG"],
   ["Vignan Muraharirao", "Co-Founder", "VM"],
   ["Ananth", "CTO", "A"],
+  ["Siva Santosh", "Platform Engineer", "SS"],
   ["Thrishank Chintham", "Full Stack Developer", "TC"],
   ["Jyotish Kumar Borra", "UI/UX Developer", "JB"],
   ["Sudarshan", "Flutter Developer", "S"],
@@ -13,7 +14,7 @@ const approvedMembers = [
 ];
 
 describe("Team", () => {
-  it("contains the seven approved members in order", () => {
+  it("contains the eight approved members in order", () => {
     expect(
       teamMembers.map(({ name, designation, initials }) => [name, designation, initials]),
     ).toEqual(approvedMembers);
@@ -23,13 +24,13 @@ describe("Team", () => {
     render(<Team />);
 
     expect(screen.getByRole("region", { name: "The People Behind MechZie" })).toHaveAttribute("id", "team");
-    expect(screen.getAllByRole("article")).toHaveLength(7);
-    expect(screen.getAllByRole("img")).toHaveLength(7);
+    expect(screen.getAllByRole("article")).toHaveLength(8);
+    expect(screen.getAllByRole("img")).toHaveLength(8);
 
     for (const [name, designation] of approvedMembers) {
-      expect(screen.getByRole("img", { name: `Portrait of ${name}` })).toBeInTheDocument();
       expect(screen.getByRole("heading", { name })).toBeInTheDocument();
       expect(screen.getByText(designation)).toBeInTheDocument();
+      expect(screen.getByRole("img", { name: `Portrait of ${name}` })).toBeInTheDocument();
     }
   });
 
